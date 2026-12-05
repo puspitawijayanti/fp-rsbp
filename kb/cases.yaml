@@ -1,0 +1,115 @@
+# Test scenarios.
+# - Event facts (date, place, emergency status) for C1-C4 come from the 2026 news reports listed in the proposal
+#   (source URLs still to be added). Individual victim facts (who died, who holds which document) are HYPOTHETICAL:
+#   public reports do not give them.
+# - C5-C8 are SYNTHETIC cases in Karawang/Tabanan, added because no 2026 event in the proposal falls in a region
+#   whose regional rule we encoded. Mark them as such in the report.
+# `expected` was derived by hand from the regulation text, independently of the inference code.
+# TODO: have a teammate/domain source review `expected` before using it as ground truth.
+cases:
+  - id: C1
+    kind: real-event
+    profile: "Warga banjir Grobogan (Feb 2026), rumah rusak, masih tahap tanggap darurat"
+    event: {id: EV_GROBOGAN_2026, name: Banjir Grobogan Feb 2026, type: banjir, date: "2026-02-16"}
+    region: KAB_GROBOGAN
+    facts: {affected: "true", emergency_declared: "true", victim_status: selamat, disability: "false", lost_livelihood: "false",
+            house_damaged: "true", phase: tanggap_darurat, data_verified: "true", claimant_is_heir: "false",
+            cause_construction_failure: "false", vulnerable_group: none}
+    documents: []
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR]
+      unmet: {A_RUMAH_NAS: [phase]}
+      missing_docs: {}
+  - id: C2
+    kind: real-event
+    profile: "Ahli waris korban meninggal galodo Solok (21 Sep 2026), data korban belum terverifikasi"
+    event: {id: EV_SOLOK_2026, name: Banjir bandang (galodo) Solok Sep 2026, type: banjir_bandang, date: "2026-09-21"}
+    region: SOLOK
+    facts: {affected: "true", emergency_declared: "true", victim_status: meninggal, disability: "false", lost_livelihood: "false",
+            house_damaged: "false", phase: tanggap_darurat, data_verified: "false", claimant_is_heir: "true",
+            cause_construction_failure: "false", vulnerable_group: none}
+    documents: []
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR]
+      unmet: {A_DUKA_NAS: [data_verified]}
+      missing_docs: {}
+  - id: C3
+    kind: real-event
+    profile: "Warga banjir Kolaka (Mei 2026) kehilangan mata pencaharian, terverifikasi"
+    event: {id: EV_KOLAKA_2026, name: Banjir Kolaka Mei 2026, type: banjir, date: "2026-05-09"}
+    region: KAB_KOLAKA
+    facts: {affected: "true", emergency_declared: "true", victim_status: selamat, disability: "false", lost_livelihood: "true",
+            house_damaged: "false", phase: tanggap_darurat, data_verified: "true", claimant_is_heir: "false",
+            cause_construction_failure: "false", vulnerable_group: none}
+    documents: []
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR, A_PINJAMAN_NAS]
+      unmet: {}
+      missing_docs: {}
+  - id: C4
+    kind: real-event
+    profile: "Lansia terdampak banjir Pidie Jaya (4-17 Nov 2026, status darurat Keputusan Bupati 373/2026)"
+    event: {id: EV_PIDIE_JAYA_2026, name: Banjir Pidie Jaya Nov 2026, type: banjir, date: "2026-11-04"}
+    region: KAB_PIDIE_JAYA
+    facts: {affected: "true", emergency_declared: "true", victim_status: selamat, disability: "false", lost_livelihood: "false",
+            house_damaged: "false", phase: tanggap_darurat, data_verified: "true", claimant_is_heir: "false",
+            cause_construction_failure: "false", vulnerable_group: lansia}
+    documents: []
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR, A_PRIORITAS_RENTAN]
+      unmet: {}
+      missing_docs: {}
+  - id: C5
+    kind: synthetic
+    profile: "Ahli waris korban meninggal banjir di Karawang; baru punya SK kematian dan laporan Kades"
+    event: {id: EV_SYN_KARAWANG, name: Banjir Karawang (sintetis), type: banjir, date: "2026-03-10"}
+    region: KAB_KARAWANG
+    facts: {affected: "true", emergency_declared: "true", victim_status: meninggal, disability: "false", lost_livelihood: "false",
+            house_damaged: "false", phase: tanggap_darurat, data_verified: "true", claimant_is_heir: "true",
+            cause_construction_failure: "false", vulnerable_group: none}
+    documents: [SK_KEMATIAN, LAPORAN_KADES]
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR, A_DUKA_NAS, A_DUKA_KRW, A_KEB_DASAR_KRW]
+      unmet: {}
+      missing_docs: {A_DUKA_KRW: [FOTO_KEJADIAN, DAFTAR_KORBAN], A_KEB_DASAR_KRW: [FOTO_KEJADIAN, DAFTAR_KORBAN]}
+  - id: C6
+    kind: synthetic
+    profile: "Ahli waris korban meninggal longsor di Tabanan; punya identitas lain (bukan KTP ahli waris)"
+    event: {id: EV_SYN_TABANAN, name: Tanah longsor Tabanan (sintetis), type: tanah_longsor, date: "2026-04-05"}
+    region: KAB_TABANAN
+    facts: {affected: "true", emergency_declared: "true", victim_status: meninggal, disability: "false", lost_livelihood: "false",
+            house_damaged: "false", phase: tanggap_darurat, data_verified: "true", claimant_is_heir: "true",
+            cause_construction_failure: "false", vulnerable_group: none}
+    documents: [KTP_KORBAN, IDENTITAS_LAIN, SK_KEMATIAN, SK_AHLI_WARIS, KWITANSI, KK]
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR, A_DUKA_NAS, A_DUKA_BALI, A_DUKA_TBN]
+      unmet: {}
+      missing_docs:
+        A_DUKA_BALI: [KTP_AHLI_WARIS]
+        A_DUKA_TBN: [SURAT_PERMOHONAN_PERBEKEL, SURAT_PERMOHONAN_PENERIMA, REKENING_BANK, KEPUTUSAN_BUPATI_TBN, PAKTA_INTEGRITAS]
+  - id: C7
+    kind: synthetic
+    profile: "Korban cacat akibat banjir di Karawang, dokumen laporan lengkap"
+    event: {id: EV_SYN_KARAWANG2, name: Banjir Karawang 2 (sintetis), type: banjir, date: "2026-03-12"}
+    region: KAB_KARAWANG
+    facts: {affected: "true", emergency_declared: "true", victim_status: selamat, disability: "true", lost_livelihood: "false",
+            house_damaged: "false", phase: tanggap_darurat, data_verified: "true", claimant_is_heir: "false",
+            cause_construction_failure: "false", vulnerable_group: none}
+    documents: [LAPORAN_KADES, FOTO_KEJADIAN, DAFTAR_KORBAN]
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR, A_CACAT_NAS, A_CACAT_KRW, A_KEB_DASAR_KRW]
+      unmet: {}
+      missing_docs: {}
+  - id: C8
+    kind: synthetic
+    profile: "Korban luka berat longsor di Tabanan; punya surat dokter dan KTP"
+    event: {id: EV_SYN_TABANAN2, name: Tanah longsor Tabanan 2 (sintetis), type: tanah_longsor, date: "2026-04-06"}
+    region: KAB_TABANAN
+    facts: {affected: "true", emergency_declared: "true", victim_status: luka_berat, disability: "false", lost_livelihood: "false",
+            house_damaged: "false", phase: tanggap_darurat, data_verified: "true", claimant_is_heir: "false",
+            cause_construction_failure: "false", vulnerable_group: none}
+    documents: [SK_DOKTER, KTP_KORBAN]
+    expected:
+      entitled: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR, A_LUKA_BERAT_BALI]
+      unmet: {}
+      missing_docs: {A_LUKA_BERAT_BALI: [SK_KADES_KORBAN, KWITANSI]}

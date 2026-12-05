@@ -1,0 +1,5 @@
+neo4j>=5.20
+streamlit>=1.35
+pyyaml>=6.0
+python-dotenv>=1.0
+pandas>=2.0

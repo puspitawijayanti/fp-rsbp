@@ -1,0 +1,526 @@
+# Knowledge base, manually encoded from the official regulation PDFs (see README / report section 2).
+# Every `quote` is copied verbatim from the PDF text (line breaks joined). "[...]" marks omitted text.
+# `verified: true`  = quote + conditions checked against the PDF text by the encoder.
+# Items NOT in the PDFs we could read (Perka BNPB 7/2008 & 8/2008, PP 21/2008, Perbup Aceh Tengah 32/2015)
+# are only registered as stub regulations and have no rules yet.
+
+taxonomy:
+  # Disaster types follow UU 24/2007 Pasal 1 (bencana alam / nonalam / sosial).
+  # The grouping under bencana_alam beyond that (e.g. hidrometeorologi) is ontology design, not legal text.
+  disaster_types:
+    bencana: null
+    bencana_alam: bencana
+    bencana_nonalam: bencana
+    bencana_sosial: bencana
+    hidrometeorologi: bencana_alam
+    banjir: hidrometeorologi
+    banjir_bandang: banjir
+    tanah_longsor: hidrometeorologi
+    gempa_bumi: bencana_alam
+    tsunami: bencana_alam
+    gunung_meletus: bencana_alam
+    kekeringan: hidrometeorologi
+    angin_topan: hidrometeorologi
+  # Not used by any rule yet: the texts retrieved do not condition aid on damage level.
+  damage_levels: [rusak_ringan, rusak_sedang, rusak_berat]
+  aid_types:
+    bantuan_bencana: null
+    santunan: bantuan_bencana
+    santunan_duka_cita: santunan
+    santunan_kecacatan: santunan
+    santunan_luka_berat: santunan
+    pinjaman_lunak: bantuan_bencana
+    bantuan_kebutuhan_dasar: bantuan_bencana
+    bantuan_perbaikan_rumah: bantuan_bencana
+    ganti_kerugian: bantuan_bencana
+    pelindungan_kelompok_rentan: bantuan_bencana
+
+regions:   # parent = WITHIN (province contains regency); bps_code to be filled from BPS
+  - {id: PROV_BALI, name: Provinsi Bali, level: province}
+  - {id: KAB_TABANAN, name: Kabupaten Tabanan, level: district, parent: PROV_BALI}
+  - {id: PROV_JABAR, name: Provinsi Jawa Barat, level: province}
+  - {id: KAB_KARAWANG, name: Kabupaten Karawang, level: district, parent: PROV_JABAR}
+  - {id: PROV_JATENG, name: Provinsi Jawa Tengah, level: province}
+  - {id: KAB_GROBOGAN, name: Kabupaten Grobogan, level: district, parent: PROV_JATENG}
+  - {id: PROV_SULTRA, name: Provinsi Sulawesi Tenggara, level: province}
+  - {id: KAB_KOLAKA, name: Kabupaten Kolaka, level: district, parent: PROV_SULTRA}
+  - {id: PROV_SUMBAR, name: Provinsi Sumatera Barat, level: province}
+  - {id: SOLOK, name: Solok (kabupaten/kota belum dipastikan dari sumber berita), level: district, parent: PROV_SUMBAR}
+  - {id: PROV_ACEH, name: Provinsi Aceh, level: province}
+  - {id: KAB_PIDIE_JAYA, name: Kabupaten Pidie Jaya, level: district, parent: PROV_ACEH}
+
+regulations:
+  - {id: UU-24-2007, type: UU, number: "24", year: 2007, title: Penanggulangan Bencana, status: berlaku,
+     valid_from: "2007-04-26", url: "https://peraturan.bpk.go.id/Download/29492/UU%20Nomor%2024%20Tahun%202007.pdf",
+     status_note: "BPK: Berlaku; tidak ada catatan perubahan di BPK (belum dicek terhadap UU Cipta Kerja)"}
+  - {id: PP-22-2008, type: PP, number: "22", year: 2008, title: Pendanaan dan Pengelolaan Bantuan Bencana, status: berlaku,
+     valid_from: "2008-02-28", url: "https://peraturan.bpk.go.id/Download/36843/PP%2022%20Tahun%202008.pdf",
+     status_note: "BPK: Berlaku; tidak ada catatan perubahan di BPK"}
+  - {id: PERBUP-KRW-75-2015, type: Perbup, number: "75", year: 2015, region: Karawang,
+     title: Petunjuk Pelaksanaan Pengelolaan Pemberian Bantuan Korban Bencana, status: berlaku,
+     valid_from: "2015-12-23", url: "https://peraturan.bpk.go.id/Download/153834",
+     replaces: PERBUP-KRW-8-2014, status_note: "belum dicek apakah sudah diganti peraturan yang lebih baru"}
+  - {id: PERBUP-KRW-8-2014, type: Perbup, number: "8", year: 2014, region: Karawang,
+     title: Petunjuk Pelaksanaan Pemberian Bantuan Darurat Bencana, status: dicabut,
+     valid_to: "2015-12-23", status_note: "Dicabut oleh Perbup Karawang 75/2015 Pasal 15; teks tidak diambil, tanpa rule"}
+  - {id: PERGUB-BALI-4-2012, type: Pergub, number: "4", year: 2012, region: Bali,
+     title: Santunan kepada Korban Bencana, status: berlaku, valid_from: "2012-01-01",
+     url: "https://peraturan.bpk.go.id/Download/57958",
+     status_note: "belum dicek apakah sudah diubah/diganti (nominal bisa berubah)"}
+  - {id: PERBUP-TBN-9-2017, type: Perbup, number: "9", year: 2017, region: Tabanan,
+     title: Perubahan Kedua atas Perbup 31/2014 tentang Pedoman Besaran Santunan dan Bantuan Sosial Berupa Uang untuk Korban Bencana,
+     status: berlaku, valid_from: "2017-02-14", url: "https://peraturan.bpk.go.id/Download/76867",
+     status_note: "hanya mengubah Pasal 6 (mekanisme & syarat pencairan); besaran ada di Perbup 31/2014 yang belum diambil"}
+  - {id: PERBUP-TBN-31-2014, type: Perbup, number: "31", year: 2014, region: Tabanan,
+     title: Pedoman Besaran Santunan dan Bantuan Sosial Berupa Uang untuk Korban Bencana di Kabupaten Tabanan,
+     status: berlaku, status_note: "stub: teks belum diambil (memuat besaran santunan); Pasal 6 diubah oleh Perbup 9/2017"}
+  - {id: PERKA-BNPB-7-2008, type: Perka, number: "7", year: 2008, title: Pedoman Tata Cara Pemberian Bantuan Pemenuhan Kebutuhan Dasar,
+     status: belum_diverifikasi, status_note: "stub: judul dari konsiderans Perbup Karawang 75/2015; teks & status belum diambil"}
+  - {id: PERKA-BNPB-8-2008, type: Perka, number: "8", year: 2008, title: Pedoman Pemberian Bantuan Santunan Duka Cita,
+     status: belum_diverifikasi, status_note: "stub: judul dari konsiderans Perbup Karawang 75/2015; teks & status belum diambil"}
+
+articles:
+  - id: UU24-P26-2
+    regulation: UU-24-2007
+    number: Pasal 26 ayat (2)
+    quote: "(2) Setiap orang yang terkena bencana berhak mendapatkan bantuan pemenuhan kebutuhan dasar."
+  - id: UU24-P26-3
+    regulation: UU-24-2007
+    number: Pasal 26 ayat (3)
+    quote: "(3) Setiap orang berhak untuk memperoleh ganti kerugian karena terkena bencana yang disebabkan oleh kegagalan konstruksi."
+  - id: UU24-P48
+    regulation: UU-24-2007
+    number: Pasal 48 huruf d
+    quote: "Penyelenggaraan penanggulangan bencana pada saat tanggap darurat sebagaimana dimaksud dalam Pasal 33 huruf b meliputi: [...] d. pemenuhan kebutuhan dasar;"
+  - id: UU24-P51
+    regulation: UU-24-2007
+    number: Pasal 51
+    quote: "(1) Penetapan status darurat bencana dilaksanakan oleh pemerintah sesuai dengan skala bencana. (2) Penetapan sebagaimana dimaksud pada ayat (1) untuk skala nasional dilakukan oleh Presiden, skala provinsi dilakukan oleh gubernur, dan skala kabupaten/kota dilakukan oleh bupati/walikota."
+  - id: UU24-P53
+    regulation: UU-24-2007
+    number: Pasal 53
+    quote: "Pemenuhan kebutuhan dasar sebagaimana dimaksud dalam Pasal 48 huruf d meliputi bantuan penyediaan: a. kebutuhan air bersih dan sanitasi; b. pangan; c. sandang; d. pelayanan kesehatan; e. pelayanan psikososial; dan f. penampungan dan tempat hunian."
+  - id: UU24-P55
+    regulation: UU-24-2007
+    number: Pasal 55 ayat (1)-(2)
+    quote: "(1) Pelindungan terhadap kelompok rentan sebagaimana dimaksud dalam Pasal 48 huruf e dilakukan dengan memberikan prioritas kepada kelompok rentan berupa penyelamatan, evakuasi, pengamanan, pelayanan kesehatan, dan psikososial. (2) Kelompok rentan sebagaimana dimaksud pada ayat (1) terdiri atas: a. bayi, balita, dan anak-anak; b. ibu yang sedang mengandung atau menyusui; c. penyandang cacat; dan d. orang lanjut usia."
+  - id: UU24-P58-1c
+    regulation: UU-24-2007
+    number: Pasal 58 ayat (1) huruf c
+    quote: "(1) Rehabilitasi sebagaimana dimaksud dalam Pasal 57 huruf a dilakukan melalui kegiatan: [...] c. pemberian bantuan perbaikan rumah masyarakat;"
+  - id: PP22-P24
+    regulation: PP-22-2008
+    number: Pasal 24
+    quote: "(1) Pemerintah dan pemerintah daerah menyediakan dan memberikan bantuan bencana kepada korban bencana. (2) Bantuan bencana sebagaimana dimaksud pada ayat (1) terdiri dari: a. santunan duka cita; b. santunan kecacatan; c. pinjaman lunak untuk usaha produktif; dan d. bantuan pemenuhan kebutuhan dasar."
+  - id: PP22-P25
+    regulation: PP-22-2008
+    number: Pasal 25 ayat (1)-(4)
+    quote: "(1) Santunan duka cita sebagaimana dimaksud dalam Pasal 24 ayat (2) huruf a diberikan kepada korban meninggal dalam bentuk: a. biaya pemakaman; dan/atau b. uang duka. (2) Santunan duka cita sebagaimana dimaksud pada ayat (1), diberikan setelah dilakukan pendataan, identifikasi, dan verifikasi oleh instansi/lembaga yang berwenang yang dikoordinasikan oleh BNPB atau BPBD sesuai dengan kewenangannya. (3) Santunan duka cita sebagaimana dimaksud pada ayat (2) diberikan kepada ahli waris korban. (4) Ketentuan lebih lanjut mengenai pemberian dan besaran bantuan santunan duka cita sebagaimana dimaksud pada ayat (3) diatur dengan peraturan Kepala BNPB setelah mendapat persetujuan Menteri Keuangan."
+  - id: PP22-P26
+    regulation: PP-22-2008
+    number: Pasal 26 ayat (1)-(3)
+    quote: "(1) Santunan kecacatan sebagaimana dimaksud dalam Pasal 24 ayat (2) huruf b diberikan kepada korban bencana yang mengalami kecacatan mental dan/atau fisik. (2) Santunan kecacatan sebagaimana dimaksud pada ayat (1), diberikan setelah dilakukan pendataan, identifikasi, dan verifikasi oleh instansi/lembaga yang berwenang yang dikoordinasikan oleh BNPB atau BPBD sesuai dengan kewenangannya. (3) Ketentuan lebih lanjut mengenai pemberian dan besaran bantuan santunan kecacatan sebagaimana dimaksud pada ayat (1) diatur dengan Peraturan Kepala BNPB setelah mendapat persetujuan Menteri Keuangan."
+  - id: PP22-P27
+    regulation: PP-22-2008
+    number: Pasal 27 ayat (1)-(4)
+    quote: "(1) Pinjaman lunak untuk usaha produktif diberikan kepada korban bencana yang kehilangan mata pencaharian. (2) Pinjaman lunak untuk usaha produktif sebagaimana dimaksud pada ayat (1) diberikan dalam bentuk: a. kredit usaha produktif; atau b. kredit pemilikan barang modal. (3) Pinjaman lunak sebagaimana dimaksud pada ayat (2), diberikan setelah dilakukan pendataan, identifikasi, dan verifikasi oleh instansi/lembaga yang berwenang yang dikoordinasikan oleh BNPB atau BPBD sesuai dengan kewenangannya. (4) Ketentuan lebih lanjut mengenai pemberian dan besaran pinjaman lunak sebagaimana dimaksud pada ayat (2) diatur dengan Peraturan Kepala BNPB setelah mendapat persetujuan Menteri Keuangan."
+  - id: PP22-P28
+    regulation: PP-22-2008
+    number: Pasal 28 ayat (1)-(3)
+    quote: "(1) Bantuan pemenuhan kebutuhan dasar sebagaimana dimaksud dalam Pasal 24 ayat (2) huruf d diberikan kepada korban bencana dalam bentuk: a. penampungan sementara; b. bantuan pangan; c. sandang; d. air bersih dan sanitasi; dan e. pelayanan kesehatan. (2) Bantuan darurat bencana untuk pemenuhan kebutuhan dasar korban bencana diberikan dengan memperhatikan standar minimal kebutuhan dasar dengan memperhatikan prioritas kepada kelompok rentan. (3) Ketentuan lebih lanjut mengenai tata cara pemberian bantuan pemenuhan kebutuhan dasar sebagaimana dimaksud pada ayat (1) diatur dengan Peraturan Kepala BNPB."
+  - id: PP22-P29
+    regulation: PP-22-2008
+    number: Pasal 29
+    quote: "(1) BNPB berwenang mengkoordinasikan pengendalian, pengumpulan, dan penyaluran bantuan darurat bencana pada tingkat nasional. (2) BPBD berwenang mengkoordinasikan pengendalian, pengumpulan dan penyaluran bantuan darurat bencana pada tingkat daerah."
+  - id: KRW75-P3
+    regulation: PERBUP-KRW-75-2015
+    number: Pasal 3 ayat (1)-(4)
+    quote: "(1) Santunan duka cita sebagaimana dimaksud dalam Pasal 2 ayat (2) huruf a diberikan kepada korban meninggal dalam bentuk: a. biaya pemakaman; dan/atau b. uang duka. (2) Santunan duka cita sebagaimana dimaksud pada ayat (1), diberikan setelah dilakukan pendataan, identifikasi, dan verifikasi oleh instansi/lembaga yang berwenang yang dikoordinasikan oleh BPBD sesuai dengan kewenangannya. (3) Santunan duka cita sebagaimana dimaksud pada ayat (2) diberikan kepada ahli waris korban. (4) Ketentuan lebih lanjut mengenai pemberian dan besaran bantuan santunan duka cita sebagaimana dimaksud pada ayat (3) diatur dengan peraturan Kepala BPBD setelah mendapat persetujuan Bupati."
+  - id: KRW75-P4
+    regulation: PERBUP-KRW-75-2015
+    number: Pasal 4 ayat (1)-(3)
+    quote: "(1) Santunan kecacatan sebagaimana dimaksud dalam Pasal 2 ayat (2) huruf b diberikan kepada korban bencana yang mengalami kecacatan mental dan/atau fisik. (2) Santunan kecacatan sebagaimana dimaksud pada ayat (1), diberikan setelah dilakukan pendataan, identifikasi, dan verifikasi oleh instansi/lembaga yang berwenang yang dikoordinasikan oleh BPBD sesuai dengan kewenangannya. (3) Ketentuan lebih lanjut mengenai pemberian dan besaran bantuan santunan kecacatan sebagaimana dimaksud pada ayat (1) diatur dengan Peraturan Kepala BPBD setelah mendapat persetujuan Bupati."
+  - id: KRW75-P5
+    regulation: PERBUP-KRW-75-2015
+    number: Pasal 5 ayat (1)-(3)
+    quote: "(1) Bantuan pemenuhan kebutuhan dasar sebagaimana dimaksud dalam Pasal 2 ayat (2) huruf c diberikan kepada korban bencana dalam bentuk: a. penampungan sementara; b. bantuan pangan; c. sandang; d. air bersih dan sanitasi; dan e. pelayanan kesehatan. (2) Bantuan darurat bencana untuk pemenuhan kebutuhan dasar korban bencana diberikan dengan memperhatikan standar minimal kebutuhan dasar dengan memperhatikan prioritas kepada kelompok rentan. (3) Ketentuan lebih lanjut mengenai tata cara pemberian bantuan pemenuhan kebutuhan dasar sebagaimana dimaksud pada ayat (1) diatur dengan Peraturan Kepala BPBD."
+  - id: KRW75-P6
+    regulation: PERBUP-KRW-75-2015
+    number: Pasal 6
+    quote: "Tata cara pengelolaan pemberian bantuan dalam bentuk uang diatur sebagai berikut : a. Camat menyampaikan laporan dan permohonan bantuan ke Bupati melalui BPBD dengan dilampiri laporan dari Kepala Desa/Kelurahan, photo kejadian, daftar nama korban, alamat, surat kematian, jenis kerusakan dan taksiran kerugian atau sesuai dengan kejadian bencana; b. Berdasarkan laporan sebagaimana dimaksud huruf a, BPBD atau Organisasi Perangkat daerah terkait melakukan verifikasi dan mengkaji permohonan bantuan yang diajukan, dan dilaporkan kepada Bupati untuk mendapatkan persetujuan/ keputusan; c. Hasil kajian dan verifikasi sebagaimana dimaksud pada huruf c ditetapkan dalam Keputusan Bupati; d. Berdasarkan Persetujuan/ Keputusan Bupati, DPPKAD, memproses penyaluran dana bantuan kepada penerima manfaat sesuai ketentuan; dan e. BPBD menyampaikan laporan realisasi penggunaan dana bantuan korban bencana kepada Bupati dan tembusan disampaikan kepada DPPKAD."
+  - id: KRW75-P7
+    regulation: PERBUP-KRW-75-2015
+    number: Pasal 7
+    quote: "Tata cara pemberian bantuan dalam bentuk barang diatur, sebagai berikut : a. Camat menyampaikan laporan dan permohonan bantuan ke Bupati melalui BPBD dengan dilampiri laporan dari Kepala Desa/ Kelurahan, photo kejadian, daftar nama korban, alamat, jenis kerusakan dan taksiran kerugian atau sesuai dengan kejadian bencana; b. Berdasarkan laporan sebagaimana dimaksud huruf a, BPBD melakukan analisa kebutuhan sesuai ketentuan dan bantuan dapat langsung diberikan setelah menandatangi Berita Acara Serah Terima Bantuan Barang Habis Pakai oleh Camat atau Kepala Desa/Kelurahan. c. BPBD menyampaikan laporan realisasi pemberian bantuan berupa barang kepada Bupati dan tembusan disampaikan kepada DPPKAD."
+  - id: KRW75-P15
+    regulation: PERBUP-KRW-75-2015
+    number: Pasal 15
+    quote: "Dengan berlakunya Peraturan Bupati ini maka Peraturan Bupati Karawang Nomor 8 Tahun 2014 tentang Petunjuk Pelaksanaan Pemberian Bantuan Darurat Bencana dicabut dan dinyatakan tidak berlaku lagi."
+  - id: BALI4-P5
+    regulation: PERGUB-BALI-4-2012
+    number: Pasal 5
+    quote: "(1) Santunan bagi korban bencana yang meninggal diberikan kepada ahli waris korban. (2) Ahli waris korban sebagaimana dimaksud pada ayat (1) wajib melampiri: a. Surat Keterangan kematian akibat bencana dari Kepala Desa/Lurah; b. Surat Keterangan ahli waris dari Kepala Desa/Lurah; c. Foto copy Kartu Tanda Penduduk (KTP) ahli waris; dan d. Kwitansi bukti penerimaan bantuan santunan."
+  - id: BALI4-P6
+    regulation: PERGUB-BALI-4-2012
+    number: Pasal 6
+    quote: "Penerima santunan dalam bentuk uang bagi korban bencana yang mengalami kecacatan fisik/mental dan luka berat wajib melampiri : a. Surat Keterangan Dokter/Rumah Sakit; b. Surat Keterangan Kades/Lurah tentang korban bencana; c. Foto copy Kartu Tanda Penduduk (KTP) korban; dan d. Kwitansi bukti penerimaan bantuan santunan."
+  - id: BALI4-P4
+    regulation: PERGUB-BALI-4-2012
+    number: Pasal 4 dan Pasal 8
+    quote: "Pasal 4 (1) Santunan bagi korban bencana dan/atau ahli waris korban bencana diberikan setelah dilakukan pendataan, identifikasi dan verifikasi oleh tim yang dikoordinasikan oleh BPBD Provinsi. (2) Tim sebagaimana dimaksud pada ayat (1) wajib menyampaikan laporan kepada Gubernur. Pasal 8 (1) Penerima santunan sebagaimana dimaksud dalam Pasal 2 ayat (1) ditetapkan dengan Keputusan Gubernur. (2) Santunan bagi korban bencana dan/atau ahli waris korban bencana diserahkan oleh Gubernur atau Kepala BPBD Provinsi atau pejabat yang ditunjuk oleh Gubernur."
+  - id: BALI4-P9
+    regulation: PERGUB-BALI-4-2012
+    number: Pasal 9
+    quote: "Besaran santunan dalam bentuk uang yang diberikan bagi setiap korban bencana adalah sebagai berikut: a. meninggal sebesar Rp.10.000.000,- (sepuluh juta rupiah); b. menderita kecacatan fisik/mental sebesar Rp.10.000.000,- (sepuluh juta rupiah);dan c. luka berat sebesar Rp.5.000.000,- (lima juta rupiah)."
+  - id: TBN9-P6-C3
+    regulation: PERBUP-TBN-9-2017
+    number: Pasal 6 huruf c angka 3 (sebagaimana diubah Perbup 9/2017)
+    quote: "Penerbitan SPP-LS [...] dilakukan setelah persyaratan administrasi pencairan dilengkapi, sebagai berikut: [...] 3. Santunan duka cita bagi korban meninggal akibat bencana : a) surat permohonan dari Perbekel yang diketahui oleh Camat setempat; b) surat permohonan pencairan bantuan sosial dari penerima bantuan sosial; c) surat Keterangan Kematian Akibat Bencana dari Perbekel; d) surat Keterangan Ahli Waris dari Perbekel; e) photocopy kartu identitas (KTP) dan/atau identitas lainnya korban meninggal; f) photocopy kartu identitas (KTP) dan/atau identitas lainnya ahli waris; g) potocopy Kartu Keluarga (KK); h) photocopy rekening bank yang masih aktif atas nama Ahli Waris; i) keputusan Bupati tentang penerima bantuan sosial; j) kwitansi bermaterai cukup, ditandatangani dan dicantumkan nama lengkap penerima bantuan sosial; dan k) pakta integritas dari penerima Bantuan Sosial yang menyatakan bahwa Bantuan Sosial yang diterima akan digunakan sesuai Juknis/Peraturan perundang-undangan yang berlaku."
+  - id: TBN9-P6-ABC
+    regulation: PERBUP-TBN-9-2017
+    number: Pasal 6 huruf a-c (sebagaimana diubah Perbup 9/2017)
+    quote: "Mekanisme pelaksanaan santunan dan bantuan sosial berupa uang meliputi : a. SKPD/Unit Kerja terkait mengajukan permohonan kepada Bupati melalui Badan Keuangan Daerah selaku PPKD. b. Bendahara pengeluaran PPKD mengajukan surat permintaan pembayaran langsung (SPP-LS) berdasarkan DPA-PPKD sesuai peraturan perundang-undangan. c. Penerbitan SPP-LS sebagaimana dimaksud pada ayat (2) dilakukan setelah persyaratan administrasi pencairan dilengkapi [...]"
+
+agencies:
+  - {id: BNPB, name: Badan Nasional Penanggulangan Bencana (BNPB), level: national}
+  - {id: BPBD, name: Badan Penanggulangan Bencana Daerah (BPBD), level: district}
+  - {id: PEMERINTAH, name: Pemerintah / pemerintah daerah, level: national}
+  - {id: BPBD_KRW, name: BPBD Kabupaten Karawang, level: district}
+  - {id: BUPATI_KRW, name: Bupati Karawang, level: district}
+  - {id: DPPKAD_KRW, name: DPPKAD Kabupaten Karawang, level: district}
+  - {id: CAMAT, name: Camat, level: district}
+  - {id: DESA, name: Kepala Desa/Lurah/Perbekel, level: village}
+  - {id: BPBD_BALI, name: BPBD Provinsi Bali, level: province}
+  - {id: GUBERNUR_BALI, name: Gubernur Bali, level: province}
+  - {id: BKD_TBN, name: Badan Keuangan Daerah Kab. Tabanan (PPKD), level: district}
+  - {id: BUPATI_TBN, name: Bupati Tabanan, level: district}
+
+documents:
+  - {id: KTP_KORBAN, name: Fotokopi KTP korban, category: identity, replaceable: true, instruction: "Fotokopi KTP korban"}
+  - {id: KTP_AHLI_WARIS, name: Fotokopi KTP ahli waris, category: identity, replaceable: true, instruction: "Fotokopi KTP ahli waris"}
+  - {id: IDENTITAS_LAIN, name: "Kartu identitas lainnya (selain KTP)", category: identity, replaceable: false, instruction: "Dapat dipakai menggantikan KTP hanya jika peraturan daerah mengizinkan ('KTP dan/atau identitas lainnya')"}
+  - {id: KK, name: Fotokopi Kartu Keluarga, category: identity, replaceable: false, instruction: "Fotokopi KK"}
+  - {id: SK_KEMATIAN, name: Surat Keterangan Kematian akibat Bencana, category: civil_status, replaceable: false, issued_by: DESA, instruction: "Dari Kepala Desa/Lurah/Perbekel"}
+  - {id: SK_AHLI_WARIS, name: Surat Keterangan Ahli Waris, category: civil_status, replaceable: false, issued_by: DESA, instruction: "Dari Kepala Desa/Lurah/Perbekel"}
+  - {id: SK_DOKTER, name: Surat Keterangan Dokter/Rumah Sakit, category: medical, replaceable: false, instruction: "Dari dokter/rumah sakit"}
+  - {id: SK_KADES_KORBAN, name: Surat Keterangan Kades/Lurah tentang korban bencana, category: civil_status, replaceable: false, issued_by: DESA, instruction: "Dari Kepala Desa/Lurah"}
+  - {id: KWITANSI, name: Kwitansi bukti penerimaan bantuan, category: receipt, replaceable: false, instruction: "Ditandatangani penerima; bermaterai cukup (Tabanan)"}
+  - {id: REKENING_BANK, name: Fotokopi rekening bank aktif atas nama ahli waris, category: finance, replaceable: false, instruction: "Fotokopi buku rekening yang masih aktif"}
+  - {id: PAKTA_INTEGRITAS, name: Pakta integritas penerima, category: statement, replaceable: false, instruction: "Menyatakan bantuan dipakai sesuai Juknis"}
+  - {id: SURAT_PERMOHONAN_PERBEKEL, name: Surat permohonan dari Perbekel (diketahui Camat), category: application, replaceable: false, issued_by: DESA, instruction: "Diketahui Camat setempat"}
+  - {id: SURAT_PERMOHONAN_PENERIMA, name: Surat permohonan pencairan dari penerima, category: application, replaceable: false, instruction: "Dari penerima bantuan sosial"}
+  - {id: KEPUTUSAN_BUPATI_TBN, name: Keputusan Bupati Tabanan tentang penerima bantuan, category: decision, replaceable: false, issued_by: BUPATI_TBN, instruction: "Diterbitkan Bupati; bukan dokumen yang dibuat korban"}
+  - {id: KEPUTUSAN_GUBERNUR_BALI, name: Keputusan Gubernur tentang penerima santunan, category: decision, replaceable: false, issued_by: GUBERNUR_BALI, instruction: "Pasal 8(1) Pergub Bali 4/2012; langkah, bukan lampiran"}
+  - {id: LAPORAN_KADES, name: Laporan Kepala Desa/Kelurahan, category: report, replaceable: false, issued_by: DESA, instruction: "Dilampirkan Camat pada permohonan ke Bupati"}
+  - {id: FOTO_KEJADIAN, name: Foto kejadian, category: evidence, replaceable: false, instruction: "Foto kejadian bencana"}
+  - {id: DAFTAR_KORBAN, name: Daftar nama korban dan alamat, category: evidence, replaceable: false, instruction: "Daftar nama korban beserta alamat"}
+  - {id: LAPORAN_CAMAT, name: Laporan dan permohonan Camat ke Bupati melalui BPBD, category: report, replaceable: false, issued_by: CAMAT, instruction: "Pasal 6 huruf a Perbup Karawang 75/2015"}
+  - {id: KEPUTUSAN_BUPATI_KRW, name: Keputusan Bupati Karawang, category: decision, replaceable: false, issued_by: BUPATI_KRW, instruction: "Pasal 6 huruf c Perbup Karawang 75/2015"}
+
+document_links:
+  # SUBSTITUTABLE_BY applies only to the aids listed in `aids` (Tabanan text says 'KTP dan/atau identitas lainnya')
+  - {from: KTP_KORBAN, rel: SUBSTITUTABLE_BY, to: IDENTITAS_LAIN, aids: [A_DUKA_TBN], basis: TBN9-P6-C3}
+  - {from: KTP_AHLI_WARIS, rel: SUBSTITUTABLE_BY, to: IDENTITAS_LAIN, aids: [A_DUKA_TBN], basis: TBN9-P6-C3}
+  # PREREQUISITE_OF: sequence stated in Perbup Karawang 75/2015 Pasal 6; implied=true where the order follows from
+  # 'wajib melampiri' (Pergub Bali Pasal 5) + 'ditetapkan dengan Keputusan Gubernur' (Pasal 8).
+  - {from: LAPORAN_KADES, rel: PREREQUISITE_OF, to: LAPORAN_CAMAT, basis: KRW75-P6, implied: false}
+  - {from: FOTO_KEJADIAN, rel: PREREQUISITE_OF, to: LAPORAN_CAMAT, basis: KRW75-P6, implied: false}
+  - {from: DAFTAR_KORBAN, rel: PREREQUISITE_OF, to: LAPORAN_CAMAT, basis: KRW75-P6, implied: false}
+  - {from: LAPORAN_CAMAT, rel: PREREQUISITE_OF, to: KEPUTUSAN_BUPATI_KRW, basis: KRW75-P6, implied: false}
+  - {from: SK_KEMATIAN, rel: PREREQUISITE_OF, to: KEPUTUSAN_GUBERNUR_BALI, basis: BALI4-P5, implied: true}
+  - {from: SK_AHLI_WARIS, rel: PREREQUISITE_OF, to: KEPUTUSAN_GUBERNUR_BALI, basis: BALI4-P5, implied: true}
+  - {from: KTP_AHLI_WARIS, rel: PREREQUISITE_OF, to: KEPUTUSAN_GUBERNUR_BALI, basis: BALI4-P5, implied: true}
+  - {from: SURAT_PERMOHONAN_PERBEKEL, rel: PREREQUISITE_OF, to: KEPUTUSAN_BUPATI_TBN, basis: TBN9-P6-C3, implied: true}
+
+aid:
+  # nominal is stored on the GRANTS relationship of the rule (an amount belongs to a legal source, not to the aid type)
+  - {id: A_KEB_DASAR_NAS, name: Bantuan pemenuhan kebutuhan dasar (nasional), type: bantuan_kebutuhan_dasar, category: goods,
+     agencies: [{id: PEMERINTAH, role: pemberi}], requires_docs: []}
+  - {id: A_DARURAT_KEB_DASAR, name: Pemenuhan kebutuhan dasar saat tanggap darurat, type: bantuan_kebutuhan_dasar, category: service,
+     agencies: [{id: BNPB, role: koordinator nasional}, {id: BPBD, role: koordinator daerah}], requires_docs: []}
+  - {id: A_PRIORITAS_RENTAN, name: Pelindungan prioritas kelompok rentan, type: pelindungan_kelompok_rentan, category: service,
+     agencies: [{id: BPBD, role: koordinator}], requires_docs: []}
+  - {id: A_GANTI_RUGI_KONSTRUKSI, name: Ganti kerugian akibat kegagalan konstruksi, type: ganti_kerugian, category: cash,
+     agencies: [], requires_docs: []}
+  - {id: A_DUKA_NAS, name: Santunan duka cita (nasional), type: santunan_duka_cita, category: cash,
+     agencies: [{id: BNPB, role: koordinator}, {id: BPBD, role: koordinator}], requires_docs: []}
+  - {id: A_CACAT_NAS, name: Santunan kecacatan (nasional), type: santunan_kecacatan, category: cash,
+     agencies: [{id: BNPB, role: koordinator}, {id: BPBD, role: koordinator}], requires_docs: []}
+  - {id: A_PINJAMAN_NAS, name: Pinjaman lunak untuk usaha produktif, type: pinjaman_lunak, category: loan,
+     agencies: [{id: BNPB, role: koordinator}, {id: BPBD, role: koordinator}], requires_docs: []}
+  - {id: A_RUMAH_NAS, name: Bantuan perbaikan rumah masyarakat (rehabilitasi), type: bantuan_perbaikan_rumah, category: housing,
+     agencies: [{id: PEMERINTAH, role: pemberi}], requires_docs: []}
+  - {id: A_DUKA_BALI, name: Santunan kematian (Pergub Bali), type: santunan_duka_cita, category: cash,
+     agencies: [{id: GUBERNUR_BALI, role: penyerah}, {id: BPBD_BALI, role: koordinator}],
+     requires_docs: [SK_KEMATIAN, SK_AHLI_WARIS, KTP_AHLI_WARIS, KWITANSI]}
+  - {id: A_CACAT_BALI, name: Santunan kecacatan fisik/mental (Pergub Bali), type: santunan_kecacatan, category: cash,
+     agencies: [{id: GUBERNUR_BALI, role: penyerah}, {id: BPBD_BALI, role: koordinator}],
+     requires_docs: [SK_DOKTER, SK_KADES_KORBAN, KTP_KORBAN, KWITANSI]}
+  - {id: A_LUKA_BERAT_BALI, name: Santunan luka berat (Pergub Bali), type: santunan_luka_berat, category: cash,
+     agencies: [{id: GUBERNUR_BALI, role: penyerah}, {id: BPBD_BALI, role: koordinator}],
+     requires_docs: [SK_DOKTER, SK_KADES_KORBAN, KTP_KORBAN, KWITANSI]}
+  - {id: A_DUKA_KRW, name: Santunan duka cita (Karawang), type: santunan_duka_cita, category: cash,
+     agencies: [{id: BPBD_KRW, role: koordinator}, {id: DPPKAD_KRW, role: penyalur dana}],
+     requires_docs: [LAPORAN_KADES, FOTO_KEJADIAN, DAFTAR_KORBAN, SK_KEMATIAN]}
+  - {id: A_CACAT_KRW, name: Santunan kecacatan (Karawang), type: santunan_kecacatan, category: cash,
+     agencies: [{id: BPBD_KRW, role: koordinator}, {id: DPPKAD_KRW, role: penyalur dana}],
+     requires_docs: [LAPORAN_KADES, FOTO_KEJADIAN, DAFTAR_KORBAN]}
+  - {id: A_KEB_DASAR_KRW, name: Bantuan pemenuhan kebutuhan dasar (Karawang), type: bantuan_kebutuhan_dasar, category: goods,
+     agencies: [{id: BPBD_KRW, role: pemberi}],
+     requires_docs: [LAPORAN_KADES, FOTO_KEJADIAN, DAFTAR_KORBAN]}
+  - {id: A_DUKA_TBN, name: Santunan duka cita (Tabanan), type: santunan_duka_cita, category: cash,
+     agencies: [{id: BKD_TBN, role: penyalur dana (PPKD)}, {id: BUPATI_TBN, role: penetap penerima}],
+     requires_docs: [SURAT_PERMOHONAN_PERBEKEL, SURAT_PERMOHONAN_PENERIMA, SK_KEMATIAN, SK_AHLI_WARIS, KTP_KORBAN,
+                     KTP_AHLI_WARIS, KK, REKENING_BANK, KEPUTUSAN_BUPATI_TBN, KWITANSI, PAKTA_INTEGRITAS]}
+
+procedures:
+  # Steps carry the article they come from. Where the law gives no procedure the aid has none (no invention).
+  - id: PROC_NAS_VERIFIKASI
+    name: Pemberian santunan / pinjaman lunak (PP 22/2008)
+    level: national
+    aids: [A_DUKA_NAS, A_CACAT_NAS, A_PINJAMAN_NAS]
+    steps:
+      - {name: "Pendataan", agency: BPBD, basis: PP22-P25}
+      - {name: "Identifikasi", agency: BPBD, basis: PP22-P25}
+      - {name: "Verifikasi oleh instansi/lembaga berwenang (dikoordinasikan BNPB/BPBD)", agency: BPBD, basis: PP22-P25}
+      - {name: "Pemberian bantuan (santunan duka cita kepada ahli waris)", agency: PEMERINTAH, basis: PP22-P25}
+  - id: PROC_NAS_DARURAT
+    name: Bantuan kebutuhan dasar saat tanggap darurat (UU 24/2007, PP 22/2008)
+    level: national
+    aids: [A_KEB_DASAR_NAS, A_DARURAT_KEB_DASAR]
+    steps:
+      - {name: "Penetapan status keadaan darurat (Presiden / gubernur / bupati sesuai skala)", agency: PEMERINTAH, basis: UU24-P51}
+      - {name: "Koordinasi penyaluran bantuan darurat oleh BNPB (nasional) atau BPBD (daerah)", agency: BPBD, basis: PP22-P29}
+      - {name: "Penyaluran memperhatikan standar minimal kebutuhan dasar dan prioritas kelompok rentan", agency: BPBD, basis: PP22-P28}
+  - id: PROC_NAS_RENTAN
+    name: Pelindungan kelompok rentan
+    level: national
+    aids: [A_PRIORITAS_RENTAN]
+    steps:
+      - {name: "Prioritas penyelamatan, evakuasi, pengamanan, pelayanan kesehatan dan psikososial", agency: BPBD, basis: UU24-P55}
+  - id: PROC_NAS_RUMAH
+    name: Bantuan perbaikan rumah (rehabilitasi pascabencana)
+    level: national
+    aids: [A_RUMAH_NAS]
+    steps:
+      - {name: "Pemberian bantuan perbaikan rumah melalui kegiatan rehabilitasi pascabencana (tata cara teknis tidak diatur di UU/PP ini)", agency: PEMERINTAH, basis: UU24-P58-1c}
+  - id: PROC_KRW_UANG
+    name: Bantuan berupa uang - Karawang
+    level: district
+    aids: [A_DUKA_KRW, A_CACAT_KRW]
+    steps:
+      - {name: "Camat menyampaikan laporan dan permohonan ke Bupati melalui BPBD (lampiran laporan Kades, foto, daftar korban, surat kematian, jenis kerusakan, taksiran kerugian)", agency: CAMAT, basis: KRW75-P6}
+      - {name: "BPBD/OPD terkait verifikasi dan kaji permohonan, lapor ke Bupati", agency: BPBD_KRW, basis: KRW75-P6}
+      - {name: "Hasil kajian ditetapkan dalam Keputusan Bupati", agency: BUPATI_KRW, basis: KRW75-P6}
+      - {name: "DPPKAD memproses penyaluran dana ke penerima manfaat", agency: DPPKAD_KRW, basis: KRW75-P6}
+      - {name: "BPBD melaporkan realisasi ke Bupati (tembusan DPPKAD)", agency: BPBD_KRW, basis: KRW75-P6}
+  - id: PROC_KRW_BARANG
+    name: Bantuan berupa barang - Karawang
+    level: district
+    aids: [A_KEB_DASAR_KRW]
+    steps:
+      - {name: "Camat menyampaikan laporan dan permohonan ke Bupati melalui BPBD (lampiran laporan Kades, foto, daftar korban, jenis kerusakan, taksiran kerugian)", agency: CAMAT, basis: KRW75-P7}
+      - {name: "BPBD analisa kebutuhan; bantuan diberikan setelah Berita Acara Serah Terima ditandatangani Camat/Kades", agency: BPBD_KRW, basis: KRW75-P7}
+      - {name: "BPBD melaporkan realisasi ke Bupati (tembusan DPPKAD)", agency: BPBD_KRW, basis: KRW75-P7}
+  - id: PROC_BALI
+    name: Santunan korban bencana - Provinsi Bali
+    level: province
+    aids: [A_DUKA_BALI, A_CACAT_BALI, A_LUKA_BERAT_BALI]
+    steps:
+      - {name: "Pendataan, identifikasi dan verifikasi oleh tim yang dikoordinasikan BPBD Provinsi", agency: BPBD_BALI, basis: BALI4-P4}
+      - {name: "Tim melapor kepada Gubernur", agency: BPBD_BALI, basis: BALI4-P4}
+      - {name: "Penerima ditetapkan dengan Keputusan Gubernur", agency: GUBERNUR_BALI, basis: BALI4-P4}
+      - {name: "Santunan diserahkan oleh Gubernur / Kepala BPBD Provinsi / pejabat yang ditunjuk", agency: GUBERNUR_BALI, basis: BALI4-P4}
+  - id: PROC_TBN
+    name: Pencairan santunan berupa uang - Tabanan
+    level: district
+    aids: [A_DUKA_TBN]
+    steps:
+      - {name: "SKPD/Unit Kerja terkait mengajukan permohonan ke Bupati melalui Badan Keuangan Daerah selaku PPKD", agency: BKD_TBN, basis: TBN9-P6-ABC}
+      - {name: "Bendahara pengeluaran PPKD mengajukan SPP-LS berdasarkan DPA-PPKD", agency: BKD_TBN, basis: TBN9-P6-ABC}
+      - {name: "SPP-LS diterbitkan setelah persyaratan administrasi pencairan dilengkapi", agency: BKD_TBN, basis: TBN9-P6-ABC}
+
+# Condition operators: = , >= , <= , in (values separated by |). Facts are stored as strings.
+# gate: true marks the condition that defines WHO the rule is about (e.g. victim died). A rule whose gates
+# fail is irrelevant for the case and is not reported as 'unmet'.
+# scope: region ids the rule is limited to (via WITHIN); omitted = nationwide.
+rules:
+  - id: R01
+    name: Setiap orang terkena bencana berhak bantuan pemenuhan kebutuhan dasar
+    articles: [UU24-P26-2]
+    valid_from: "2007-04-26"
+    applies_to: [bencana]
+    modality: berhak
+    grants: A_KEB_DASAR_NAS
+    fol: "forall x,e (Person(x) & AffectedBy(x,e) & Disaster(e) -> EntitledTo(x, BasicNeedsAid))"
+    conditions:
+      - {group: 1, variable: affected, operator: "=", value: "true", gate: true}
+  - id: R02
+    name: Ganti kerugian bila terkena bencana akibat kegagalan konstruksi
+    articles: [UU24-P26-3]
+    valid_from: "2007-04-26"
+    applies_to: [bencana]
+    modality: berhak
+    grants: A_GANTI_RUGI_KONSTRUKSI
+    fol: "forall x,e (Person(x) & AffectedBy(x,e) & CausedBy(e, ConstructionFailure) -> EntitledTo(x, Compensation))"
+    conditions:
+      - {group: 1, variable: affected, operator: "=", value: "true"}
+      - {group: 1, variable: cause_construction_failure, operator: "=", value: "true", gate: true}
+  - id: R03
+    name: Santunan duka cita kepada ahli waris korban meninggal (PP 22/2008)
+    articles: [PP22-P24, PP22-P25]
+    valid_from: "2008-02-28"
+    applies_to: [bencana]
+    modality: diberikan
+    grants: A_DUKA_NAS
+    fol: "forall x,v,e (Died(v,e) & HeirOf(x,v) & Verified(v) -> EntitledTo(x, DeathBenefit))"
+    conditions:
+      - {group: 1, variable: victim_status, operator: "=", value: meninggal, gate: true}
+      - {group: 1, variable: claimant_is_heir, operator: "=", value: "true"}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R04
+    name: Santunan kecacatan bagi korban cacat mental/fisik (PP 22/2008)
+    articles: [PP22-P24, PP22-P26]
+    valid_from: "2008-02-28"
+    applies_to: [bencana]
+    modality: diberikan
+    grants: A_CACAT_NAS
+    fol: "forall x,e (Disabled(x,e) & Verified(x) -> EntitledTo(x, DisabilityBenefit))"
+    conditions:
+      - {group: 1, variable: disability, operator: "=", value: "true", gate: true}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R05
+    name: Pinjaman lunak bagi korban yang kehilangan mata pencaharian (PP 22/2008)
+    articles: [PP22-P24, PP22-P27]
+    valid_from: "2008-02-28"
+    applies_to: [bencana]
+    modality: diberikan
+    grants: A_PINJAMAN_NAS
+    fol: "forall x,e (AffectedBy(x,e) & LostLivelihood(x) & Verified(x) -> EntitledTo(x, SoftLoan))"
+    conditions:
+      - {group: 1, variable: lost_livelihood, operator: "=", value: "true", gate: true}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R06
+    name: Bantuan perbaikan rumah pada tahap rehabilitasi pascabencana
+    articles: [UU24-P58-1c]
+    valid_from: "2007-04-26"
+    applies_to: [bencana]
+    modality: program
+    grants: A_RUMAH_NAS
+    fol: "forall x,h,e (Owns(x,h) & Damaged(h,e) & Phase(e, PostDisaster) & Verified(h) -> EligibleFor(x, HouseRepairAid))"
+    conditions:
+      - {group: 1, variable: house_damaged, operator: "=", value: "true", gate: true}
+      - {group: 1, variable: phase, operator: "=", value: pascabencana}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R07
+    name: Santunan kematian Rp10.000.000 (Pergub Bali 4/2012)
+    articles: [BALI4-P5, BALI4-P9]
+    valid_from: "2012-01-01"
+    applies_to: [bencana]
+    scope: [PROV_BALI]
+    modality: diberikan
+    grants: A_DUKA_BALI
+    nominal: 10000000
+    fol: "forall x,v,e (Died(v,e) & HeirOf(x,v) & Verified(v) & InRegion(v,Bali) -> EntitledTo(x, DeathBenefitBali))"
+    conditions:
+      - {group: 1, variable: victim_status, operator: "=", value: meninggal, gate: true}
+      - {group: 1, variable: claimant_is_heir, operator: "=", value: "true"}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R08
+    name: Santunan kecacatan fisik/mental Rp10.000.000 (Pergub Bali 4/2012)
+    articles: [BALI4-P6, BALI4-P9]
+    valid_from: "2012-01-01"
+    applies_to: [bencana]
+    scope: [PROV_BALI]
+    modality: diberikan
+    grants: A_CACAT_BALI
+    nominal: 10000000
+    fol: "forall x,e (Disabled(x,e) & Verified(x) & InRegion(x,Bali) -> EntitledTo(x, DisabilityBenefitBali))"
+    conditions:
+      - {group: 1, variable: disability, operator: "=", value: "true", gate: true}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R09
+    name: Santunan luka berat Rp5.000.000 (Pergub Bali 4/2012)
+    articles: [BALI4-P6, BALI4-P9]
+    valid_from: "2012-01-01"
+    applies_to: [bencana]
+    scope: [PROV_BALI]
+    modality: diberikan
+    grants: A_LUKA_BERAT_BALI
+    nominal: 5000000
+    fol: "forall x,e (SeverelyInjured(x,e) & Verified(x) & InRegion(x,Bali) -> EntitledTo(x, InjuryBenefitBali))"
+    conditions:
+      - {group: 1, variable: victim_status, operator: "=", value: luka_berat, gate: true}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R10
+    name: Santunan duka cita Kabupaten Karawang (Perbup 75/2015)
+    articles: [KRW75-P3]
+    valid_from: "2015-12-23"
+    applies_to: [bencana]
+    scope: [KAB_KARAWANG]
+    modality: diberikan
+    grants: A_DUKA_KRW
+    fol: "forall x,v,e (Died(v,e) & HeirOf(x,v) & Verified(v) & InRegion(v,Karawang) -> EntitledTo(x, DeathBenefitKarawang))"
+    conditions:
+      - {group: 1, variable: victim_status, operator: "=", value: meninggal, gate: true}
+      - {group: 1, variable: claimant_is_heir, operator: "=", value: "true"}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R11
+    name: Santunan kecacatan Kabupaten Karawang (Perbup 75/2015)
+    articles: [KRW75-P4]
+    valid_from: "2015-12-23"
+    applies_to: [bencana]
+    scope: [KAB_KARAWANG]
+    modality: diberikan
+    grants: A_CACAT_KRW
+    fol: "forall x,e (Disabled(x,e) & Verified(x) & InRegion(x,Karawang) -> EntitledTo(x, DisabilityBenefitKarawang))"
+    conditions:
+      - {group: 1, variable: disability, operator: "=", value: "true", gate: true}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R12
+    name: Bantuan pemenuhan kebutuhan dasar Kabupaten Karawang (Perbup 75/2015)
+    articles: [KRW75-P5, KRW75-P7]
+    valid_from: "2015-12-23"
+    applies_to: [bencana]
+    scope: [KAB_KARAWANG]
+    modality: diberikan
+    grants: A_KEB_DASAR_KRW
+    fol: "forall x,e (AffectedBy(x,e) & InRegion(x,Karawang) -> EntitledTo(x, BasicNeedsAidKarawang))"
+    conditions:
+      - {group: 1, variable: affected, operator: "=", value: "true", gate: true}
+  - id: R13
+    name: Santunan duka cita Kabupaten Tabanan (Perbup 9/2017 mengubah Perbup 31/2014)
+    articles: [TBN9-P6-C3, TBN9-P6-ABC]
+    valid_from: "2017-02-14"
+    applies_to: [bencana]
+    scope: [KAB_TABANAN]
+    modality: diberikan
+    grants: A_DUKA_TBN
+    fol: "forall x,v,e (Died(v,e) & HeirOf(x,v) & Verified(v) & InRegion(v,Tabanan) -> EntitledTo(x, DeathBenefitTabanan))"
+    conditions:
+      - {group: 1, variable: victim_status, operator: "=", value: meninggal, gate: true}
+      - {group: 1, variable: claimant_is_heir, operator: "=", value: "true"}
+      - {group: 1, variable: data_verified, operator: "=", value: "true"}
+  - id: R14
+    name: Pemenuhan kebutuhan dasar saat tanggap darurat
+    articles: [UU24-P48, UU24-P53, PP22-P28]
+    valid_from: "2007-04-26"
+    applies_to: [bencana]
+    modality: diberikan
+    note: "emergency_declared dipakai sebagai penanda tahap tanggap darurat (status ditetapkan menurut Pasal 51); itu keputusan pemodelan"
+    grants: A_DARURAT_KEB_DASAR
+    fol: "forall x,e (AffectedBy(x,e) & EmergencyDeclared(e) -> EntitledTo(x, EmergencyBasicNeeds))"
+    conditions:
+      - {group: 1, variable: affected, operator: "=", value: "true", gate: true}
+      - {group: 1, variable: emergency_declared, operator: "=", value: "true"}
+  - id: R15
+    name: Prioritas pelindungan bagi kelompok rentan
+    articles: [UU24-P55]
+    valid_from: "2007-04-26"
+    applies_to: [bencana]
+    modality: prioritas
+    grants: A_PRIORITAS_RENTAN
+    fol: "forall x,e (AffectedBy(x,e) & Vulnerable(x) -> EntitledTo(x, PriorityProtection))"
+    conditions:
+      - {group: 1, variable: affected, operator: "=", value: "true"}
+      - {group: 1, variable: vulnerable_group, operator: "in", value: "bayi_balita_anak|ibu_hamil_menyusui|penyandang_cacat|lansia", gate: true}
