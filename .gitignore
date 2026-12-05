@@ -1,3 +1,6 @@
 .env
 __pycache__/
 *.pyc
+~$*
+# stale root copies of the report (the real one lives in docs/)
+/Final Project Report*.docx
