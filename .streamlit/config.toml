@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#C2410C"
+backgroundColor = "#FBF8F2"
+secondaryBackgroundColor = "#F2EDE2"
+textColor = "#1F2420"
+linkColor = "#B23A0B"
+borderColor = "#E3DCCD"
+showWidgetBorder = true
+baseRadius = "0.35rem"
+buttonRadius = "0.35rem"
+font = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+headingFontWeights = 600
+
+[client]
+toolbarMode = "minimal"
